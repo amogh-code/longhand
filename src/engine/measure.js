@@ -67,6 +67,7 @@ export function measure(ink, opts = {}) {
   marginFacts(ctx, m, items);
   inkFacts(ctx, m, items);
   rhythmFacts(ctx, m);
+  m.dotRate = m.letters.value > 60 ? { value: m.dotCount.value / m.letters.value, se: Math.sqrt(m.dotCount.value + 1) / m.letters.value, n: m.letters.value } : none();
   return { m, items, lines, words, ctx };
 }
 
@@ -117,7 +118,11 @@ function scaleOf(ctx, m) {
   let mm = null;
   let rel = 0.35;
   let from = 'pen';
-  if (ink.paper && ink.usable) {
+  if (ctx.opts.mmPerPixel) {
+    mm = ctx.opts.mmPerPixel / pxPerPage;
+    rel = 0.01;
+    from = 'scan';
+  } else if (ink.paper && ink.usable) {
     mm = ink.paper.w / (ink.PW * pxPerPage);
     rel = ink.paper.known ? 0.015 : 0.03;
     from = ink.paper.known ? 'paper' : 'paper-guess';
