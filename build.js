@@ -1,4 +1,4 @@
-// node build.js -> docs/index.html, one file that works offline.
+// node build.js -> docs/play.html, one file that works offline.
 import { build, transform } from 'esbuild';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -26,6 +26,6 @@ const parts = {
 };
 const page = readFileSync('src/ui/index.html', 'utf8').replace(/\/\*(FONTS|STYLE|SIGNATURE|SCRIPT)\*\//g, (_, k) => parts[k]);
 mkdirSync('docs', { recursive: true });
-writeFileSync('docs/index.html', page);
+writeFileSync('docs/play.html', page);
 writeFileSync('docs/.nojekyll', '');
-console.log(`docs/index.html ${(page.length / 1024).toFixed(0)} KB`);
+console.log(`docs/play.html ${(page.length / 1024).toFixed(0)} KB`);

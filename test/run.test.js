@@ -90,7 +90,7 @@ test('tipping point really tips, and asks are ranked', () => {
 });
 
 test('the built page is one file that sends nothing anywhere', () => {
-  const page = fs.readFileSync('docs/index.html', 'utf8');
+  const page = fs.readFileSync('docs/play.html', 'utf8');
   assert.ok(/Built by/.test(page) && page.includes('Amogh Sai Krishnan'));
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|<script[^>]+src=/.test(page.replace(/data:[^"')]+/g, '')));
 });

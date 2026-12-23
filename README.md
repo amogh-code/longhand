@@ -43,7 +43,7 @@ Settled traits land on the same side on the writer's second page 96% of the time
 
 ```
 npm install
-npm run build     # writes docs/index.html, one file, works offline
+npm run build     # writes docs/play.html, one file, works offline
 npm test
 ```
 
@@ -57,3 +57,7 @@ npm test
 - [Neter & Ben-Shakhar 1989](https://cris.huji.ac.il/en/publications/the-predictive-validity-of-graphological-inferences-a-meta-analyt/), [Tett & Palmer 1997](https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/2420675), [Dazzi & Pedrabissi 2009](https://doi.org/10.2466/PR0.105.F.1255-1268)
 - [GNHK](https://github.com/GoodNotes/GNHK-dataset) (Lee, Chung & Lee 2021, CC BY 4.0): test photos and the three samples. IAM Handwriting Database: test pages, not included here.
 - [Routed Gothic](https://webonastick.com/fonts/routed-gothic/) by Darren Embry (SIL OFL)
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.

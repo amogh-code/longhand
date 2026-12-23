@@ -1,6 +1,7 @@
 {
   "title": "Longhand",
   "words": "Handwriting reader",
+  "play": "play.html",
   "what": [
     "Put a page of handwriting on a light table and see what it gives away.",
     "See-through gauges measure the lean, size, spacing, loops, dots and t-bars of a real page. A decision model then weighs 116 rules from three handwriting books, for and against 18 traits, and shows your own ink as the evidence. There is no AI in it and the page never leaves your device."
