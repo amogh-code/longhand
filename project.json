@@ -1,0 +1,105 @@
+{
+  "title": "Longhand",
+  "words": "Handwriting reader",
+  "what": [
+    "Put a page of handwriting on a light table and see what it gives away.",
+    "See-through gauges measure the lean, size, spacing, loops, dots and t-bars of a real page. A decision model then weighs 116 rules from three handwriting books, for and against 18 traits, and shows your own ink as the evidence. There is no AI in it and the page never leaves your device."
+  ],
+  "pictures": [
+    {
+      "src": "shots/lean.png",
+      "say": "A gauge reads the lean"
+    },
+    {
+      "src": "shots/scale.png",
+      "say": "Your own ink on the scale"
+    },
+    {
+      "src": "shots/zones.png",
+      "say": "Three zones on every line"
+    },
+    {
+      "src": "shots/lab.png",
+      "say": "Change your writing, change the verdict"
+    },
+    {
+      "src": "shots/proof.png",
+      "say": "What holds up and what does not"
+    }
+  ],
+  "use": [
+    "Add a photo of a page, or write on the blank sheet.",
+    "Tap a gauge to lay it on the page.",
+    "Tap a trait. The strokes that speak for and against it land on a balance. Take one off and watch it tip.",
+    "Drag the dials to change your handwriting and see which traits move."
+  ],
+  "built": [
+    "It is geometry all the way down. The sheet is found and flattened, the ink is lifted off the paper, printed lines are removed, and every word is traced as thin pen paths. From those come about 60 measurements, each with its own error.",
+    "The books' rules became a decision table. Each rule has a sign, a direction, a weight and a page number. Signs fade in as the measurement passes a limit, so a page near the border does not jump.",
+    "Signs made by the same movement of the hand share their weight. Then the page is measured again 240 times with its error added. A trait is settled only when two different kinds of evidence agree and 88% of the repeats land on the same side. Otherwise its level stays open.",
+    "It was tuned and checked on pages with known answers, 280 scanned pages by 170 writers, and hundreds of photos of real notes."
+  ],
+  "stack": [
+    {
+      "name": "Plain JavaScript",
+      "why": "the whole measuring engine and decision model, with no libraries"
+    },
+    {
+      "name": "Web Worker",
+      "why": "reads a page in a few seconds without freezing the screen"
+    },
+    {
+      "name": "Canvas and SVG",
+      "why": "draws the ink, the gauges and the levels"
+    },
+    {
+      "name": "esbuild",
+      "why": "packs everything into one file that works offline"
+    },
+    {
+      "name": "GitHub Pages",
+      "why": "serves that one file"
+    }
+  ],
+  "research": [
+    {
+      "text": "Rules for slant, zones, spacing, margins, loops, dots and t-bars, each used with its page number.",
+      "source": "Karen Amend and Mary S. Ruiz, Handwriting Analysis: The Complete Basic Book, 1980"
+    },
+    {
+      "text": "More rules, and a second opinion on many of the first ones.",
+      "source": "Michelle Dresbold and James Kwalwasser, Sex, Lies, and Handwriting, 2006"
+    },
+    {
+      "text": "Upstroke slant and stroke traits.",
+      "source": "Bart A. Baggett, The Secrets to Making Love Happen"
+    },
+    {
+      "text": "17 studies together show graphologists do about as well as people without training. That is why the app says so.",
+      "source": "Neter and Ben-Shakhar, 1989",
+      "url": "https://cris.huji.ac.il/en/publications/the-predictive-validity-of-graphological-inferences-a-meta-analyt/"
+    },
+    {
+      "text": "Of 119 predictions, 6 came true and 5 came out backwards. This became the picture of dots near the end.",
+      "source": "Tett and Palmer, 1997",
+      "url": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/2420675"
+    },
+    {
+      "text": "Photos of real handwritten notes, used to test the engine and as the three sample pages.",
+      "source": "GNHK dataset, Lee, Chung and Lee, 2021",
+      "url": "https://github.com/GoodNotes/GNHK-dataset"
+    }
+  ],
+  "limits": [
+    "The measuring is accurate. The meaning is not proven. Research finds almost no link between handwriting and personality, so read it as what the books say, not as a diagnosis.",
+    "It misses some t-bars and i-dots in photos.",
+    "A patterned table around the sheet can be read as ink until you mark the corners.",
+    "It knows Latin letters only.",
+    "Never use it to hire, judge or diagnose anyone. Claims about illness, crime, dishonesty and sexuality were left out on purpose."
+  ],
+  "know": [
+    "Your hand is steady. Nine times in ten, a ruler alone can pick your second page out of a pile of 280.",
+    "One stroke never decides anything. The books only trust signs that agree.",
+    "Handwriting shows who wrote it far better than what they are like."
+  ]
+}

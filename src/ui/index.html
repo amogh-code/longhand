@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Longhand: put your handwriting on the table</title>
+<meta name="description" content="Write a few lines or drop in a photo. See-through gauges measure your handwriting and weigh what the classic handwriting books say it means. No AI, nothing leaves your device.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta name="theme-color" content="#edf3f6">
+<style>/*FONTS*/</style>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <section id="start">
+    <div>
+      <h1>Put your handwriting on the table.</h1>
+      <div class="lead">
+        <button class="key" id="pick" data-touch>Add a photo</button>
+        <button class="key light" id="shoot" data-touch>Use the camera</button>
+      </div>
+      <p class="small">Your page stays on this device.</p>
+      <div class="samples" id="samples" aria-label="Read somebody else's page"></div>
+      <input type="file" id="file" accept="image/*" hidden>
+      <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+    </div>
+    <div class="sheet" id="pad">
+      <canvas aria-label="A blank sheet you can write on"></canvas>
+      <p class="hint">Or write here. The needle follows your lean.</p>
+      <div class="done" hidden><button class="key light" id="wipe" data-touch>Wipe</button><button class="key" id="readpad" data-touch>Read it</button></div>
+    </div>
+    <div class="gauge" id="protractor" data-solid></div>
+  </section>
+
+  <section id="reading" hidden>
+    <div id="view" tabindex="0" aria-label="Your page. Drag to move, scroll or pinch to zoom">
+      <div id="world"></div>
+      <div id="gauges" role="group" aria-label="Lay a gauge on the page"></div>
+      <p id="caption" hidden></p>
+      <div id="tools"><button id="fit">Whole page</button><button id="fix">Fix corners</button><button id="again">New page</button></div>
+      <div id="working" hidden><div id="sweep"></div><p></p></div>
+    </div>
+    <div id="out"></div>
+  </section>
+</main>
+
+<div id="corners" role="dialog" aria-modal="true" aria-label="Fix the corners of the sheet" hidden>
+  <h2>Drag the four corners onto your sheet.</h2>
+  <div class="stage"><div><canvas></canvas><svg></svg></div></div>
+  <div class="set">
+    <select aria-label="Paper size"><option value="">Paper size?</option><option value="210,297">A4</option><option value="216,279">Letter</option><option value="148,210">A5</option><option value="105,148">A6</option></select>
+    <button class="key light" id="nofix">Leave it</button><button class="key" id="dofix">Read again</button>
+  </div>
+</div>
+<p id="note" role="status" hidden></p>
+<script>/*SIGNATURE*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

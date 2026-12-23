@@ -9,6 +9,23 @@ import { downstrokes, labelStrokes, peak, slantOf, slantWeight, upstrokes } from
 
 const RAD = Math.PI / 180;
 
+// A few marks caught between two full lines (a dash, a tail, a crossed-out
+// letter) are not a line of their own.
+function dropScraps(lines) {
+  const reach = (l) => l.words.reduce((n, q) => n + q.b - q.a, 0);
+  const full = lines.filter((l) => reach(l) > 10 * l.zone.xh);
+  if (full.length < 4) return lines;
+  const gap = median(full.slice(1).map((l, i) => middle(l) - middle(full[i])));
+  return lines.filter((l) => {
+    if (reach(l) > 10 * l.zone.xh) return true;
+    const x = (l.words[0].a + l.words[l.words.length - 1].b) / 2;
+    return full.every((f) => f === l || reach(f) < 3 * reach(l) || Math.abs(f.zone.base(x) - l.zone.base(x)) > 0.62 * gap);
+  });
+}
+function middle(l) {
+  return l.zone.base((l.words[0].a + l.words[l.words.length - 1].b) / 2);
+}
+
 export function measure(ink, opts = {}) {
   const { w, h, D } = ink;
   let lines = ink.lines;
@@ -45,6 +62,7 @@ export function measure(ink, opts = {}) {
   });
   // lines without real writing (a stray dash, a page number's shadow)
   lines = lines.filter((l) => l.words.length && l.words.some((q) => q.b - q.a > 0.5 * l.zone.xh));
+  lines = dropScraps(lines);
   lines.forEach((l, i) => (l.i = i));
   const words = lines.flatMap((l) => l.words);
   const xhPx = lines.length ? weightedMid(lines.map((l) => l.zone.xh), lines.map((l) => l.zone.votes)) : ink.xhCoarse * ink.k2;

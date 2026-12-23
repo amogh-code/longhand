@@ -79,7 +79,7 @@ function trust(sign, obs, norms) {
 
 const SHARE = [1, 0.5, 0.25, 0.12]; // later signs of one family add less
 
-function weigh(parts) {
+export function weigh(parts) {
   // parts: [{family, side, c}] -> totals for both sides
   const by = {};
   for (const q of parts) (by[`${q.family}|${q.side}`] ||= []).push(q);
@@ -100,7 +100,7 @@ const CALM = 1.6; // evidence that stands for "nothing special"
 
 // Like any balance this one is zeroed first: the rules as a whole lean a
 // little to one side on ordinary pages, and that much is taken off.
-const place = ({ pro, con }, zero = 0) => (pro - con - zero) / (pro + con + Math.abs(zero) + CALM);
+export const place = ({ pro, con }, zero = 0) => (pro - con - zero) / (pro + con + Math.abs(zero) + CALM);
 
 function collect(obs, norms, skip) {
   const has = {};
