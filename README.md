@@ -21,7 +21,7 @@ Two different questions.
 | Line slope | 0.1 to 0.3° |
 | t-bar height | 3% of the stem |
 | Word breaks, photos of real notes (GNHK) | 9 in 10 found |
-| Same writer picked first among 279 other pages | 99 of 110 (90%) |
+| Same writer picked first among 279 other pages | 98 of 110 (89%) |
 | The same, scales learned on other writers only | 89% |
 
 Weak spots: it misses some t-bars and i-dots in photos, open or closed ovals are hard to tell in small writing, and it knows Latin letters only.
